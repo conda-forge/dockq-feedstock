@@ -13,6 +13,8 @@ source:
 build:
   number: 2
   script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  # NumPy 1.x does not support Python 3.13+
+  skip: match(python, ">=3.13")
   python:
     entry_points:
       - DockQ = DockQ.__main__:main
