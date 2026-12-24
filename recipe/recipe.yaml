@@ -11,8 +11,10 @@ source:
   sha256: 50c4e2b4bced3bf865b12061ec0b56e23de1383dc70b445441848224f6c72c0d
 
 build:
-  number: 1
+  number: 2
   script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  # NumPy 1.x does not support Python 3.13+
+  skip: match(python, ">=3.13")
   python:
     entry_points:
       - DockQ = DockQ.__main__:main
@@ -38,26 +40,27 @@ requirements:
     - biopython >=1.79
     - networkx
     - parallelbar
-    - ${{ pin_compatible('numpy') }}
 
 tests:
   - python:
       imports:
         - DockQ
-  - requirements:
-      run:
-        - pip
-    script:
-      - pip check
+      pip_check: true
+  - script:
       - DockQ --help
 
 about:
-  summary: A Quality Measure for Protein, Nucleic Acids and Small Ligand Docking Models
-  homepage: https://github.com/bjornwallner/DockQ
+  homepage: https://wallnerlab.org/DockQ
+  repository: https://github.com/bjornwallner/DockQ
+  documentation: https://github.com/wallnerlab/DockQ/blob/v${{ version }}/README.md
   license: MIT
   license_file: LICENSE
+  summary: A Quality Measure for Protein, Nucleic Acids and Small Ligand Docking Models
+  description: |
+    DockQ is a software tool for assessing the quality of modeled biomolecules, including proteins, nucleic acids, and small molecules. 
+    The tool has been reimplemented in pure Python, featuring improved portability, speed, and novel functionalities like automatic chain mapping and calculations for multiple interfaces.
 
 extra:
   recipe-maintainers:
-    - "eunos-1128"
+    - eunos-1128
     - peterbygrave
